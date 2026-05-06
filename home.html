@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INTIM SPA | Luxury wellness</title>
+  <meta name="description" content="Luxury wellness ponuky a súkromný oddych na jednom mieste." />
+  <meta name="theme-color" content="#100c09" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="page-home">
+  <div class="bg-glow bg-glow-left"></div>
+  <div class="bg-glow bg-glow-center"></div>
+
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a href="home.html" class="brand">
+        <img src="images/logo.JPG" alt="INTIM SPA logo" class="brand-logo" />
+        <span class="brand-title">INTIM SPA</span>
+      </a>
+
+      <button class="menu-toggle" aria-label="Otvoriť menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="desktop-nav">
+        <a href="home.html">Domov</a>
+        <a href="#ponuky">Naše ponuky</a>
+        <a href="#kontakt">Kontakt</a>
+        <a href="login.html?redirect=home.html">Prihlásenie</a>
+      </nav>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="container mobile-menu-inner">
+        <a href="home.html">Domov</a>
+        <a href="#ponuky">Naše ponuky</a>
+        <a href="#kontakt">Kontakt</a>
+        <a href="login.html?redirect=home.html">Prihlásenie</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="hero-media" style="background-image:url('images/hero-home.jpg')"></div>
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <h1>Luxusný <span>wellness</span>,<br>ktorý si zaslúžiš.</h1>
+        <p>
+          Miesto, kde sa stres mení na pokoj. Dopraj si súkromný wellness zážitok plný relaxu,
+          tepla a regenerácie.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#ponuky" class="button button-gold">Naše ponuky</a>
+          <a href="#kontakt" class="button button-dark">Rezervuj si miesto</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="offers-section" id="ponuky">
+      <div class="container">
+        <h2>Vyberte si z našej <span>TOP</span> ponuky</h2>
+
+        <div class="filter-bar">
+          <div class="filter-label">Filter:</div>
+
+          <div class="field search-field">
+            <label class="sr-only" for="searchInput">Vyhľadať ponuku</label>
+            <input id="searchInput" type="text" placeholder="Vyhľadať ponuku..." />
+          </div>
+
+          <div class="field select-field">
+            <label class="sr-only" for="cityFilter">Mesto</label>
+            <select id="cityFilter">
+              <option value="">Mesto:</option>
+              <option value="Bratislava">Bratislava</option>
+              <option value="Trnava">Trnava</option>
+              <option value="Nitra">Nitra</option>
+              <option value="Žilina">Žilina</option>
+            </select>
+          </div>
+
+          <div class="field select-field">
+            <label class="sr-only" for="typeFilter">Typ wellnessu</label>
+            <select id="typeFilter">
+              <option value="">Typ wellnessu:</option>
+              <option value="Privátny wellness">Privátny wellness</option>
+              <option value="Komerčný wellness">Komerčný wellness</option>
+            </select>
+          </div>
+
+          <div class="range-wrap">
+            <label for="priceFilter">Cena:</label>
+            <input type="range" id="priceFilter" min="25" max="120" step="5" value="85" />
+            <span class="range-value">Do <strong id="priceValue">85€</strong></span>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+
+        <div class="empty-state" id="emptyState" hidden>Nenašli sa žiadne ponuky podľa zvoleného filtra.</div>
+
+        <div class="all-offers-wrap">
+          <a href="#ponuky" class="button button-gold button-large" id="showAllBtn">Všetky ponuky</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="kontakt">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <h2>Kontaktujte <span>nás</span></h2>
+          <div class="contact-list">
+            <a href="mailto:intimspasr@gmail.com" class="contact-item"><span class="contact-icon">✉</span><span>intimspasr@gmail.com</span></a>
+            <a href="tel:+421904535281" class="contact-item"><span class="contact-icon">⌁</span><span>0904 535 281</span></a>
+            <a href="#" class="contact-item"><span class="contact-icon">f</span><span>@intim-spa</span></a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <h3>Odpovedáme do <span>24 hodín</span></h3>
+          <form id="contactForm" class="contact-form">
+            <div class="form-row">
+              <input type="text" id="firstName" placeholder="Meno:" required />
+              <input type="text" id="lastName" placeholder="Priezvisko:" required />
+            </div>
+            <div class="form-row">
+              <input type="email" id="email" placeholder="Email:" required />
+              <input type="tel" id="phone" placeholder="Telefón:" required />
+            </div>
+            <textarea id="message" placeholder="Správa:" required></textarea>
+            <button type="submit" class="submit-button">Odoslať správu</button>
+            <p class="form-note" id="formNote" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">© INTIM SPA</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

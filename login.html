@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INTIM SPA | Vstup do klientského účtu</title>
+  <meta name="theme-color" content="#100c09" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="page-auth">
+  <div class="bg-glow bg-glow-left"></div>
+  <div class="bg-glow bg-glow-center"></div>
+
+  <header class="site-header auth-header">
+    <div class="container nav-shell">
+      <a href="login.html?redirect=home.html" class="brand">
+        <img src="images/logo.JPG" alt="INTIM SPA logo" class="brand-logo" />
+        <span class="brand-title">INTIM SPA</span>
+      </a>
+      <button class="menu-toggle" aria-label="Otvoriť menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="desktop-nav auth-nav-inline">
+        <a href="login.html?redirect=home.html">Prihlásenie</a>
+        <a href="home.html">Pokračovať na web</a>
+      </nav>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="container mobile-menu-inner">
+        <a href="login.html?redirect=home.html">Prihlásenie</a>
+        <a href="home.html">Pokračovať na web</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-shell">
+      <div class="auth-visual">
+        <div class="auth-kicker">Klientská zóna INTIM SPA</div>
+        <h1>Vstúpte do svojho <span>účtu</span></h1>
+        <p>Prihláste sa alebo si vytvorte účet. Po úspešnom vstupe sa otvorí plný web INTIM SPA s ponukami, detailmi a rezerváciami.</p>
+        <div class="auth-benefits">
+          <div class="auth-benefit"><strong>Rýchlejšie rezervácie</strong><span>Údaje si pamätáme pre ďalšiu návštevu.</span></div>
+          <div class="auth-benefit"><strong>Prehľad rezervácií</strong><span>Všetko na jednom mieste v čistom rozhraní.</span></div>
+          <div class="auth-benefit"><strong>Prémiový vzhľad</strong><span>V rovnakom štýle ako celý web INTIM SPA.</span></div>
+        </div>
+      </div>
+
+      <div class="auth-card-wrap">
+        <div class="auth-entry-note">Prihlásenie je vstupná brána do klientského webu. Po úspešnom prihlásení alebo registrácii pokračujete priamo na web.</div>
+
+        <div class="auth-card-tabs" role="tablist" aria-label="Prepínanie formulárov">
+          <button class="auth-tab active" type="button" data-auth-tab="login">Prihlásenie</button>
+          <button class="auth-tab" type="button" data-auth-tab="register">Registrácia</button>
+        </div>
+
+        <div class="auth-card auth-pane active" id="authLoginPane">
+          <div class="auth-card-head">
+            <h2>Prihlásenie zákazníka</h2>
+            <p>Prihláste sa do svojho konta a pokračujte v rezervácii.</p>
+          </div>
+          <form id="customerLoginForm" class="auth-form">
+            <label>
+              <span>Email</span>
+              <input type="email" id="customerLoginEmail" placeholder="vas@email.sk" required />
+            </label>
+            <label>
+              <span>Heslo</span>
+              <input type="password" id="customerLoginPassword" placeholder="Zadajte heslo" required />
+            </label>
+            <button type="submit" class="button button-gold auth-submit">Prihlásiť sa</button>
+            <p class="form-note" id="customerLoginNote" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="auth-card auth-pane" id="authRegisterPane" hidden>
+          <div class="auth-card-head">
+            <h2>Registrácia zákazníka</h2>
+            <p>Vytvorte si konto pre rýchlejšie rezervácie a lepší prehľad.</p>
+          </div>
+          <form id="customerRegisterForm" class="auth-form">
+            <div class="auth-form-grid">
+              <label>
+                <span>Meno</span>
+                <input type="text" id="customerFirstName" placeholder="Meno" required />
+              </label>
+              <label>
+                <span>Priezvisko</span>
+                <input type="text" id="customerLastName" placeholder="Priezvisko" required />
+              </label>
+            </div>
+            <label>
+              <span>Email</span>
+              <input type="email" id="customerRegisterEmail" placeholder="vas@email.sk" required />
+            </label>
+            <label>
+              <span>Telefón</span>
+              <input type="tel" id="customerRegisterPhone" placeholder="0900 000 000" required />
+            </label>
+            <label>
+              <span>Heslo</span>
+              <input type="password" id="customerRegisterPassword" placeholder="Minimálne 6 znakov" required />
+            </label>
+            <button type="submit" class="button button-gold auth-submit">Vytvoriť konto</button>
+            <p class="form-note" id="customerRegisterNote" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INTIM SPA | Admin prihlásenie</title>
+  <meta name="theme-color" content="#100c09" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="page-auth page-admin-auth">
+  <div class="bg-glow bg-glow-left"></div>
+  <div class="bg-glow bg-glow-center"></div>
+
+  <header class="site-header auth-header">
+    <div class="container nav-shell">
+      <a href="adminlogin.html" class="brand">
+        <img src="images/logo.JPG" alt="INTIM SPA logo" class="brand-logo" />
+        <span class="brand-title">INTIM SPA</span>
+      </a>
+      <button class="menu-toggle" aria-label="Otvoriť menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="desktop-nav auth-nav-inline">
+        <a href="home.html">Zobraziť web</a>
+      </nav>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="container mobile-menu-inner">
+        <a href="home.html">Zobraziť web</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-shell">
+      <div class="auth-visual">
+        <div class="auth-kicker">Admin zóna INTIM SPA</div>
+        <h1>Správa webu a <span>rezervácií</span></h1>
+        <p>Samostatný vstup pre administrátorov. Odtiaľto sa spravujú ponuky, rezervácie, správy a obsah webu.</p>
+        <div class="auth-benefits">
+          <div class="auth-benefit"><strong>Správa ponúk</strong><span>Úprava názvov, cien, popisov a galérie.</span></div>
+          <div class="auth-benefit"><strong>Rezervácie</strong><span>Prehľad nových, potvrdených a stornovaných rezervácií.</span></div>
+          <div class="auth-benefit"><strong>Interný prístup</strong><span>Oddelené od zákazníckej registrácie a klientského vstupu.</span></div>
+        </div>
+      </div>
+
+      <div class="auth-card-wrap">
+        <div class="auth-entry-note">Admin účet slúži iba na správu webu. Nevyžaduje telefón ani zákaznícke údaje.</div>
+
+        <div class="auth-card-tabs" role="tablist" aria-label="Prepínanie admin formulárov">
+          <button class="auth-tab active" type="button" data-auth-tab="login">Admin prihlásenie</button>
+          <button class="auth-tab" type="button" data-auth-tab="register">Admin registrácia</button>
+        </div>
+
+        <div class="auth-card auth-pane active" id="authLoginPane">
+          <div class="auth-card-head">
+            <h2>Admin prihlásenie</h2>
+            <p>Prihláste sa do administrácie INTIM SPA.</p>
+          </div>
+          <form id="adminLoginForm" class="auth-form">
+            <label>
+              <span>Admin email</span>
+              <input type="email" id="adminLoginEmail" placeholder="admin@intimspa.sk" required />
+            </label>
+            <label>
+              <span>Heslo</span>
+              <input type="password" id="adminLoginPassword" placeholder="Zadajte heslo" required />
+            </label>
+            <button type="submit" class="button button-gold auth-submit">Vstúpiť do administrácie</button>
+            <p class="form-note" id="adminLoginNote" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="auth-card auth-pane" id="authRegisterPane" hidden>
+          <div class="auth-card-head">
+            <h2>Admin registrácia</h2>
+            <p>Vytvorte administrátorský účet na správu webu.</p>
+          </div>
+          <form id="adminRegisterForm" class="auth-form">
+            <label>
+              <span>Meno administrátora</span>
+              <input type="text" id="adminRegisterName" placeholder="Meno alebo názov účtu" required />
+            </label>
+            <label>
+              <span>Admin email</span>
+              <input type="email" id="adminRegisterEmail" placeholder="admin@intimspa.sk" required />
+            </label>
+            <label>
+              <span>Heslo</span>
+              <input type="password" id="adminRegisterPassword" placeholder="Minimálne 6 znakov" required />
+            </label>
+            <label>
+              <span>Potvrdenie hesla</span>
+              <input type="password" id="adminRegisterPasswordConfirm" placeholder="Zopakujte heslo" required />
+            </label>
+            <button type="submit" class="button button-gold auth-submit">Vytvoriť admin účet</button>
+            <p class="form-note" id="adminRegisterNote" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

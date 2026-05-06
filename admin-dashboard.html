@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INTIM SPA | Admin dashboard</title>
+  <meta name="theme-color" content="#100c09" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="page-admin page-admin-dashboard">
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <a href="home.html" class="admin-brand">
+        <img src="images/logo.JPG" alt="INTIM SPA logo" class="admin-brand-logo" />
+        <div>
+          <strong>INTIM SPA</strong>
+          <span>Luxury admin panel</span>
+        </div>
+      </a>
+
+      <nav class="admin-nav">
+        <a href="#dashboard" class="active">Dashboard</a>
+        <a href="#rezervacie" class="admin-nav-with-badge">Rezervácie <span class="admin-nav-badge" id="reservationNavBadge">0</span></a>
+        <a href="#firmy">Firmy</a>
+        <a href="#ponuky">Ponuky</a>
+        <a href="#spravy">Správy</a>
+      </nav>
+
+      <div class="admin-side-card">
+        <a class="button button-dark admin-side-btn" href="adminlogin.html">Odhlásiť sa</a>
+        <p>Rýchly prístup</p>
+        <button class="button button-gold admin-side-btn" type="button" id="addOfferBtn">Pridať ponuku</button>
+        <button class="button button-dark admin-side-btn" type="button" id="addCompanyBtn">Pridať firmu</button>
+        <a class="button button-dark admin-side-btn" href="home.html">Pozrieť web</a>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <h1>Administrácia</h1>
+          <p>Správa ponúk, rezervácií a správ v jednom prehľadnom rozhraní.</p>
+        </div>
+        <div class="admin-user">Prihlásený ako: <strong id="adminUserName">Admin</strong></div>
+      </header>
+
+      <section class="admin-stats" id="dashboard">
+        <article class="admin-stat-card"><span>Nové rezervácie</span><strong id="statReservations">0</strong></article>
+        <article class="admin-stat-card"><span>Aktívne ponuky</span><strong id="statOffers">0</strong></article>
+        <article class="admin-stat-card"><span>Firmy</span><strong id="statCompanies">0</strong></article>
+        <article class="admin-stat-card"><span>Neodpovedané správy</span><strong id="statMessages">0</strong></article>
+        <article class="admin-stat-card"><span>Potvrdené rezervácie</span><strong id="statConfirmed">0</strong></article>
+      </section>
+
+      <section class="admin-insights-section" aria-label="Prehľad rezervácií">
+        <div class="admin-insights-head admin-insights-head-clean">
+          <span>Prehľad rezervácií</span>
+        </div>
+
+        <div class="admin-insights-grid">
+          <article class="admin-insight-card admin-insight-today">
+            <div class="admin-insight-icon">D</div>
+            <span>Rezervácie dnes</span>
+            <strong id="statTodayReservations">0</strong>
+            <small>Podľa dátumu začiatku rezervácie</small>
+          </article>
+
+          <article class="admin-insight-card admin-insight-week">
+            <div class="admin-insight-icon">T</div>
+            <span>Tento týždeň</span>
+            <strong id="statWeekReservations">0</strong>
+            <small>Rezervácie od pondelka do nedele</small>
+          </article>
+
+          <article class="admin-insight-card admin-insight-month">
+            <div class="admin-insight-icon">M</div>
+            <div class="admin-insight-month-head">
+              <span>Rezervácie za mesiac</span>
+              <input id="statMonthPicker" type="month" aria-label="Vybrať mesiac pre štatistiku rezervácií" />
+            </div>
+            <strong id="statMonthReservations">0</strong>
+            <small id="statMonthLabel">Vybraný mesiac</small>
+          </article>
+
+          <article class="admin-insight-card admin-insight-waiting">
+            <div class="admin-insight-icon">!</div>
+            <span>Čakajúce rezervácie</span>
+            <strong id="statPendingReservations">0</strong>
+            <small>Rezervácie čakajúce na reakciu</small>
+          </article>
+
+          <article class="admin-insight-card admin-insight-cancelled">
+            <div class="admin-insight-icon">×</div>
+            <span>Stornované</span>
+            <strong id="statCancelledReservations">0</strong>
+            <small>Zrušené rezervácie</small>
+          </article>
+
+          <article class="admin-insight-card admin-insight-revenue">
+            <div class="admin-insight-icon">€</div>
+            <span>Odhadovaný obrat</span>
+            <strong id="statEstimatedRevenue">0€</strong>
+            <small>Potvrdené rezervácie × cena ponuky</small>
+          </article>
+        </div>
+      </section>
+
+      <section class="admin-section" id="rezervacie">
+        <div class="admin-section-head">
+          <h2>Rezervácie</h2>
+          
+        </div>
+
+        <div class="admin-reservation-tools" aria-label="Filtrovanie rezervácií">
+          <div class="admin-search-field">
+            <span>Hľadať</span>
+            <input id="reservationSearch" type="search" placeholder="Meno, email, telefón alebo ponuka..." autocomplete="off" />
+          </div>
+          <div class="admin-filter-field">
+            <span>Stav</span>
+            <select id="reservationStatusFilter">
+              <option value="all">Všetky rezervácie</option>
+              <option value="Nová">Nové</option>
+              <option value="Potvrdená">Potvrdené</option>
+              <option value="Stornovaná">Stornované</option>
+            </select>
+          </div>
+          <div class="admin-filter-field">
+            <span>Ponuka</span>
+            <select id="reservationOfferFilter">
+              <option value="all">Všetky ponuky</option>
+            </select>
+          </div>
+          <div class="admin-filter-field">
+            <span>Dátum od</span>
+            <input id="reservationDateFromFilter" type="date" />
+          </div>
+          <button class="admin-filter-reset" type="button" id="reservationFilterReset">Reset</button>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Meno</th>
+                <th>Ponuka</th>
+                <th>Dátum</th>
+                <th>Osoby</th>
+                <th>Stav</th>
+                <th>Akcia</th>
+              </tr>
+            </thead>
+            <tbody id="reservationTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+
+      <section class="admin-section admin-companies-section" id="firmy">
+        <div class="admin-section-head">
+          <div>
+            <h2>Firmy</h2>
+            <div class="admin-section-sub">Správa firiem, kontaktných údajov a wellness prevádzok pod konkrétnou firmou.</div>
+          </div>
+          <button class="button button-gold admin-add-btn" type="button" id="addCompanyBtnTop">Pridať firmu</button>
+        </div>
+        <div class="admin-company-grid" id="companyList"></div>
+      </section>
+
+      <section class="admin-grid-2">
+        <section class="admin-section" id="ponuky">
+          <div class="admin-section-head">
+            <h2>Ponuky</h2>
+            <div class="admin-section-sub">Kliknutím na položku otvoríš detail úpravy.</div>
+          </div>
+          <div class="admin-offer-grid" id="offerList"></div>
+        </section>
+
+        <section class="admin-section" id="spravy">
+          <div class="admin-section-head">
+            <h2>Správy</h2>
+            <div class="admin-section-sub">Správy z kontaktného formulára a dopytov.</div>
+          </div>
+          <div class="admin-list-card" id="messageList"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div class="admin-modal" id="adminModal" hidden>
+    <div class="admin-modal-backdrop" data-close-admin="true"></div>
+    <div class="admin-modal-content admin-modal-wide">
+      <button class="admin-modal-close" id="adminModalClose">×</button>
+      <h2 id="adminModalHeading">Detail / Úprava ponuky</h2>
+
+      <form class="admin-form" id="adminOfferForm">
+        <div class="admin-form-grid">
+          <div class="admin-field">
+            <label for="adminTitle">Názov ponuky</label>
+            <input id="adminTitle" type="text" required />
+          </div>
+          <div class="admin-field">
+            <label for="adminCity">Lokalita</label>
+            <input id="adminCity" type="text" required />
+          </div>
+          <div class="admin-field">
+            <label for="adminPrice">Cena od</label>
+            <input id="adminPrice" type="text" required />
+          </div>
+          <div class="admin-field">
+            <label for="adminCompany">Firma</label>
+            <select id="adminCompany" required>
+              <option value="">Vybrať firmu</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="adminType">Typ wellnessu</label>
+            <select id="adminType" required>
+              <option value="Privátny wellness">Privátny wellness</option>
+              <option value="Komerčný wellness">Komerčný wellness</option>
+            </select>
+          </div>
+          <div class="admin-field admin-field-wide">
+            <label for="adminDesc">Krátky popis</label>
+            <textarea id="adminDesc" required></textarea>
+          </div>
+          <div class="admin-field admin-field-wide">
+            <label for="adminDesc2">Dlhší popis</label>
+            <textarea id="adminDesc2" required></textarea>
+          </div>
+
+          <div class="admin-field admin-field-wide">
+            <label>Galéria ponuky</label>
+            <div class="admin-gallery-editor">
+              <div class="admin-image-slot">
+                <input id="adminImage1" type="file" accept="image/*" />
+                <img id="adminImagePreview1" class="admin-image-preview" alt="Preview obrázka 1" />
+                <small>Obrázok 1</small>
+              </div>
+              <div class="admin-image-slot">
+                <input id="adminImage2" type="file" accept="image/*" />
+                <img id="adminImagePreview2" class="admin-image-preview" alt="Preview obrázka 2" />
+                <small>Obrázok 2</small>
+              </div>
+              <div class="admin-image-slot">
+                <input id="adminImage3" type="file" accept="image/*" />
+                <img id="adminImagePreview3" class="admin-image-preview" alt="Preview obrázka 3" />
+                <small>Obrázok 3</small>
+              </div>
+              <div class="admin-image-slot">
+                <input id="adminImage4" type="file" accept="image/*" />
+                <img id="adminImagePreview4" class="admin-image-preview" alt="Preview obrázka 4" />
+                <small>Obrázok 4</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-form-actions">
+          <button type="submit" class="button button-gold admin-save-btn">Uložiť zmeny</button>
+          <button type="button" class="button button-dark admin-save-btn" id="deleteOfferBtn">Vymazať ponuku</button>
+          <p class="form-note" id="adminFormNote" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <div class="admin-modal" id="companyModal" hidden>
+    <div class="admin-modal-backdrop" data-close-company="true"></div>
+    <div class="admin-modal-content admin-modal-wide">
+      <button class="admin-modal-close" id="companyModalClose">×</button>
+      <h2 id="companyModalHeading">Pridať firmu</h2>
+
+      <form class="admin-form" id="companyForm">
+        <div class="admin-form-grid">
+          <div class="admin-field">
+            <label for="companyName">Názov firmy</label>
+            <input id="companyName" type="text" required />
+          </div>
+          <div class="admin-field">
+            <label for="companyIco">IČO</label>
+            <input id="companyIco" type="text" required />
+          </div>
+          <div class="admin-field">
+            <label for="companyDic">DIČ / IČ DPH</label>
+            <input id="companyDic" type="text" />
+          </div>
+          <div class="admin-field">
+            <label for="companyContact">Kontaktná osoba</label>
+            <input id="companyContact" type="text" required />
+          </div>
+          <div class="admin-field">
+            <label for="companyEmail">Email</label>
+            <input id="companyEmail" type="email" required />
+          </div>
+          <div class="admin-field">
+            <label for="companyPhone">Telefón</label>
+            <input id="companyPhone" type="text" required />
+          </div>
+          <div class="admin-field">
+            <label for="companyCity">Mesto</label>
+            <input id="companyCity" type="text" required />
+          </div>
+          <div class="admin-field">
+            <label for="companyStatus">Stav firmy</label>
+            <select id="companyStatus" required>
+              <option value="active">Aktívna</option>
+              <option value="hidden">Skrytá</option>
+            </select>
+          </div>
+          <div class="admin-field admin-field-wide">
+            <label for="companyAddress">Adresa</label>
+            <input id="companyAddress" type="text" required />
+          </div>
+          <div class="admin-field admin-field-wide">
+            <label for="companyNote">Interná poznámka</label>
+            <textarea id="companyNote"></textarea>
+          </div>
+        </div>
+
+        <div class="admin-form-actions">
+          <button type="submit" class="button button-gold admin-save-btn">Uložiť firmu</button>
+          <button type="button" class="button button-dark admin-save-btn" id="deleteCompanyBtn">Vymazať firmu</button>
+          <p class="form-note" id="companyFormNote" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <div class="admin-reservation-modal" id="reservationDetailModal" hidden>
+    <div class="admin-reservation-backdrop" data-close-reservation="true"></div>
+    <article class="admin-reservation-card" role="dialog" aria-modal="true" aria-labelledby="reservationModalTitle">
+      <button class="admin-reservation-close" type="button" id="reservationDetailClose" aria-label="Zavrieť detail rezervácie">×</button>
+      <div class="admin-reservation-scroll">
+        <div class="admin-reservation-hero">
+                <div>
+                  <span class="admin-reservation-kicker">Detail rezervácie</span>
+                  <h2 id="reservationModalTitle">Rezervácia</h2>
+                  <p id="reservationModalSubtitle">Kompletný prehľad rezervácie a rýchle akcie.</p>
+                </div>
+                <span class="admin-reservation-status" id="reservationModalStatus">Nová</span>
+              </div>
+        
+              <div class="admin-reservation-detail-grid">
+                <div class="admin-reservation-detail-item">
+                  <span>Meno klienta</span>
+                  <strong id="reservationDetailName">-</strong>
+                </div>
+                <div class="admin-reservation-detail-item">
+                  <span>Ponuka</span>
+                  <strong id="reservationDetailOffer">-</strong>
+                </div>
+                <div class="admin-reservation-detail-item">
+                  <span>Email</span>
+                  <strong id="reservationDetailEmail">-</strong>
+                </div>
+                <div class="admin-reservation-detail-item">
+                  <span>Telefón</span>
+                  <strong id="reservationDetailPhone">-</strong>
+                </div>
+                <div class="admin-reservation-detail-item">
+                  <span>Dátum</span>
+                  <strong id="reservationDetailDate">-</strong>
+                </div>
+                <div class="admin-reservation-detail-item">
+                  <span>Počet osôb</span>
+                  <strong id="reservationDetailGuests">-</strong>
+                </div>
+              </div>
+        
+              <div class="admin-reservation-note-box">
+                <span>Poznámka klienta</span>
+                <p id="reservationDetailNote">Bez poznámky.</p>
+              </div>
+        
+              <div class="admin-reservation-actions">
+                <button class="admin-table-btn admin-table-btn-accept" type="button" id="reservationModalAccept">Prijať</button>
+                <button class="admin-table-btn admin-table-btn-cancel" type="button" id="reservationModalCancel">Stornovať</button>
+              </div>
+      </div>
+    </article>
+  </div>
+
+
+  <div class="admin-message-modal" id="messageDetailModal" hidden>
+    <div class="admin-message-backdrop" data-close-message="true"></div>
+    <article class="admin-message-detail-card" role="dialog" aria-modal="true" aria-labelledby="messageDetailTitle">
+      <button class="admin-message-close" type="button" id="messageDetailClose" aria-label="Zavrieť detail správy">×</button>
+
+      <div class="admin-message-detail-head">
+        <div>
+          <span class="admin-message-kicker">Detail správy</span>
+          <h2 id="messageDetailTitle">Správa</h2>
+          <p id="messageDetailMeta">-</p>
+        </div>
+        <span class="admin-message-status" id="messageDetailStatus">Čakajúca</span>
+      </div>
+
+      <div class="admin-message-detail-body">
+        <div class="admin-message-info-grid">
+          <div>
+            <span>Email</span>
+            <strong id="messageDetailEmail">-</strong>
+          </div>
+          <div>
+            <span>Čas</span>
+            <strong id="messageDetailTime">-</strong>
+          </div>
+        </div>
+
+        <div class="admin-message-original">
+          <span>Pôvodná správa</span>
+          <p id="messageDetailText">-</p>
+        </div>
+
+        <form class="admin-message-reply-form" id="messageReplyForm">
+          <label for="messageReplyText">Odpoveď</label>
+          <textarea id="messageReplyText" placeholder="Napíš odpoveď zákazníkovi..." required></textarea>
+          <div class="admin-message-actions">
+            <button class="button button-gold admin-message-send" type="submit">Odoslať odpoveď</button>
+          </div>
+          <p class="form-note" id="messageReplyNote" aria-live="polite"></p>
+        </form>
+      </div>
+    </article>
+  </div>
+
+
+  <script src="app.js"></script>
+</body>
+</html>
